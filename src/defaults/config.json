@@ -1,0 +1,37 @@
+{
+  "default_model": "sonnet",
+  "providers": {
+    "openrouter": {
+      "type": "openrouter",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "base_url": "https://openrouter.ai/api/v1",
+      "models": {
+        "sonnet": {
+          "id": "anthropic/claude-sonnet-4",
+          "context_window": 200000
+        },
+        "haiku": {
+          "id": "anthropic/claude-haiku-4.5",
+          "context_window": 200000
+        },
+        "opus": {
+          "id": "anthropic/claude-opus-4",
+          "context_window": 200000
+        }
+      }
+    }
+  },
+  "stream_output": true,
+  "max_tool_iterations": 100,
+  "skill_timeout": 120.0,
+  "compaction": {
+    "enabled": true,
+    "model": "haiku",
+    "summary_budget_ratio": 0.25,
+    "recent_preserve_ratio": 0.25,
+    "trigger_threshold": 0.9
+  },
+  "context": {
+    "instruction_files": ["NEXUS.md", "AGENTS.md", "CLAUDE.md", "README.md"]
+  }
+}

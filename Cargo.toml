@@ -1,0 +1,84 @@
+[package]
+name = "nexus3"
+version = "0.1.0"
+edition = "2021"
+description = "A secure, multi-agent CLI framework for AI-powered software engineering"
+license = "MIT"
+authors = ["Incurian <incurian@users.noreply.github.com>"]
+keywords = ["ai", "agent", "cli", "llm", "automation", "multi-agent"]
+repository = "https://github.com/Incurian/NEXUS3"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+async-trait = "0.1"
+futures = "0.3"
+
+# HTTP client/server
+reqwest = { version = "0.12", features = ["json", "stream"] }
+reqwest-eventsource = "0.6"
+rand = "0.8"
+url = "2"
+async-stream = "0.3"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# CLI parsing
+clap = { version = "4", features = ["derive"] }
+
+# HTTP server (for RPC)
+axum = { version = "0.7", features = ["json"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+
+# Terminal / REPL
+crossterm = "0.28"
+reedline = "0.38"
+
+# Path handling and filesystem
+dirs = "6"
+path-dedot = "3"
+globwalk = "0.9"
+walkdir = "2"
+path-clean = "1"
+regex = "1"
+tempfile = "3"
+shell-words = "1.1.1"
+
+# Unix process management
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.29", features = ["signal", "process"] }
+
+# Validation
+jsonschema = "0.28"
+uuid = { version = "1", features = ["v4"] }
+
+# Dotenv
+dotenvy = "0.15"
+
+# Date/time for session persistence
+chrono = { version = "0.4", features = ["serde"] }
+
+[[bin]]
+name = "nexus3"
+path = "src/main.rs"
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
